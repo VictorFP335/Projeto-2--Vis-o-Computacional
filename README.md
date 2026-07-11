@@ -1,16 +1,16 @@
-# ☀️ Detecção de Defeitos em Células Fotovoltaicas com Transfer Learning
+#  Detecção de Defeitos em Células Fotovoltaicas com Transfer Learning
 
 Projeto final da disciplina de **Visão Computacional** — PUC Campinas (2026).
 
 Aplicação de *Transfer Learning* com **ResNet50** para classificar defeitos em células solares a partir de imagens de eletroluminescência (EL), utilizando o [ELPV Dataset](https://github.com/zae-bayern/elpv-dataset).
 
 <p align="center">
-  <img src="imgs/amostras_dataset.png" width="800" alt="Amostras do dataset ELPV">
+  <img src="amostras_dataset.png" width="800" alt="Amostras do dataset ELPV">
 </p>
 
 ---
 
-## 📋 Índice
+##  Índice
 
 - [Objetivo](#-objetivo)
 - [Dataset](#-dataset)
@@ -22,11 +22,11 @@ Aplicação de *Transfer Learning* com **ResNet50** para classificar defeitos em
 
 ---
 
-## 🎯 Objetivo
+##  Objetivo
 
 Automatizar o controle de qualidade de painéis solares por meio de um classificador de Deep Learning capaz de identificar a **severidade de defeitos** em células fotovoltaicas a partir de imagens de eletroluminescência, reaproveitando uma rede convolucional pré-treinada em um domínio genérico (ImageNet) e adaptando-a para um domínio industrial altamente especializado.
 
-## 🗂 Dataset
+##  Dataset
 
 O projeto utiliza o **ELPV Dataset** (Electroluminescence Photovoltaic Cell Images):
 
@@ -42,12 +42,12 @@ O projeto utiliza o **ELPV Dataset** (Electroluminescence Photovoltaic Cell Imag
 | 3 | Defeito Grave | 100% | 715 | 27,2% |
 
 <p align="center">
-  <img src="imgs/distribuicao_classes.png" width="700" alt="Distribuição de classes">
+  <img src="distribuicao_classes.png" width="700" alt="Distribuição de classes">
 </p>
 
-> ⚠️ O dataset apresenta forte **desbalanceamento de classes**, especialmente na classe "Defeito Moderado" (4% do total), o que impacta diretamente as métricas de avaliação.
+>  O dataset apresenta forte **desbalanceamento de classes**, especialmente na classe "Defeito Moderado" (4% do total), o que impacta diretamente as métricas de avaliação.
 
-## 🧠 Metodologia
+##  Metodologia
 
 Arquitetura base: **ResNet50** pré-treinada no ImageNet, treinada em duas fases consecutivas:
 
@@ -62,10 +62,10 @@ Arquitetura base: **ResNet50** pré-treinada no ImageNet, treinada em duas fases
 - 10 épocas adicionais
 
 <p align="center">
-  <img src="imgs/fase1_vs_fase2.png" width="800" alt="Curvas de treino - Fase 1 vs Fase 2">
+  <img src="fase1_vs_fase2.png" width="800" alt="Curvas de treino - Fase 1 vs Fase 2">
 </p>
 
-## 📊 Resultados
+##  Resultados
 
 **Avaliação no conjunto de teste (394 imagens nunca vistas pelo modelo):**
 
@@ -80,16 +80,16 @@ Arquitetura base: **ResNet50** pré-treinada no ImageNet, treinada em duas fases
 | Defeito Grave | 0.71 | 0.63 | 0.67 | 107 |
 
 <p align="center">
-  <img src="imgs/matriz_confusao.png" width="800" alt="Matriz de confusão">
+  <img src="matriz_confusao.png" width="800" alt="Matriz de confusão">
 </p>
 
 O modelo apresentou **excelente separação entre células totalmente funcionais e células com falha estrutural grave** — a distinção mais relevante para triagem industrial. As classes intermediárias (Defeito Leve e Moderado) tiveram desempenho mais baixo, refletindo tanto a escassez de amostras quanto a subjetividade visual na fronteira entre níveis de severidade.
 
 <p align="center">
-  <img src="imgs/exemplos_predicoes.png" width="800" alt="Exemplos de predições do modelo">
+  <img src="exemplos_predicoes.png" width="800" alt="Exemplos de predições do modelo">
 </p>
 
-## 🚀 Como executar
+##  Como executar
 
 O notebook foi desenvolvido para rodar no **Google Colab**.
 
@@ -105,7 +105,7 @@ model.load_state_dict(checkpoint['model_state_dict'])
 model.eval()
 ```
 
-## 📁 Estrutura do repositório
+##  Estrutura do repositório
 
 ```
 .
@@ -115,7 +115,7 @@ model.eval()
 └── README.md
 ```
 
-## ✅ Conclusões
+##  Conclusões
 
 1. **Transfer Learning funciona mesmo entre domínios distantes**: apesar do ImageNet ser composto por fotos RGB do cotidiano, os filtros de baixo nível (bordas, texturas) aprendidos se mostraram uma base útil para imagens de eletroluminescência.
 2. **Estratégia de duas fases é eficaz com poucos dados**: o encadeamento de feature extraction + fine-tuning com learning rate reduzido permitiu treinar uma rede de 50 camadas com apenas ~2.600 imagens, sem overfitting severo.
